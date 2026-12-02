@@ -1,0 +1,9 @@
+{
+  "info": {"name":"InsureCore API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item": [
+    {"name":"Health","request":{"method":"GET","header":[],"url":"http://localhost:4000/health"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"policyholder@insurecore.test\",\"password\":\"Insure123!\"}"},"url":"http://localhost:4000/api/v1/auth/login"}},
+    {"name":"Products","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{accessToken}}"}],"url":"http://localhost:4000/api/v1/products"}},
+    {"name":"Claims","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{accessToken}}"}],"url":"http://localhost:4000/api/v1/claims"}}
+  ]
+}

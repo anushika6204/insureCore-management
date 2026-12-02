@@ -1,0 +1,19 @@
+{
+  "name": "insurecore",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api,analytics -c blue,green,magenta \"npm run dev -w @insurecore/web\" \"npm run dev -w @insurecore/api\" \"npm run dev -w @insurecore/analytics\"",
+    "build": "npm run build -w @insurecore/api && npm run build -w @insurecore/web",
+    "test": "npm run test -w @insurecore/api && npm run test -w @insurecore/analytics",
+    "lint": "npm run lint -w @insurecore/api && npm run lint -w @insurecore/web",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
